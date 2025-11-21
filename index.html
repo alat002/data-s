@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Algorithms - Distinct Sum & Dot Product</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 900px;
+            margin: 30px auto;
+            line-height: 1.6;
+            background: #f7f7f7;
+            padding: 20px;
+        }
+        h1, h2, h3 {
+            color: #333;
+        }
+        pre {
+            background: #222;
+            color: #eee;
+            padding: 15px;
+            border-radius: 8px;
+            overflow-x: auto;
+        }
+        code {
+            color: #00ffae;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Checkpoint Algorithms</h1>
+
+    <h2>Problem 1: Sum of All Distinct Elements (Using Arrays)</h2>
+
+    <pre><code>
+ALGORITHM sum_distinct
+VAR
+    set1 : ARRAY[1..m] OF INTEGER
+    set2 : ARRAY[1..n] OF INTEGER
+    i, j : INTEGER
+    distinct_sum : INTEGER := 0
+    found : BOOLEAN
+
+BEGIN
+    // Add elements from set1 that are not in set2
+    FOR i ← 1 TO m DO
+        found ← FALSE
+        FOR j ← 1 TO n DO
+            IF set1[i] = set2[j] THEN
+                found ← TRUE
+            ENDIF
+        END FOR
+
+        IF found = FALSE THEN
+            distinct_sum ← distinct_sum + set1[i]
+        ENDIF
+    END FOR
+
+    // Add elements from set2 that are not in set1
+    FOR j ← 1 TO n DO
+        found ← FALSE
+        FOR i ← 1 TO m DO
+            IF set2[j] = set1[i] THEN
+                found ← TRUE
+            ENDIF
+        END FOR
+
+        IF found = FALSE THEN
+            distinct_sum ← distinct_sum + set2[j]
+        ENDIF
+    END FOR
+
+    OUTPUT distinct_sum
+END
+    </code></pre>
+
+    <h2>Problem 2: Dot Product & Orthogonal Vectors</h2>
+
+    <h3>Procedure Version (Pass-by-Reference)</h3>
+
+    <pre><code>
+PROCEDURE dot_product(v1, v2, n, ps)
+VAR
+    i : INTEGER
+BEGIN
+    ps := 0
+    FOR i ← 1 TO n DO
+        ps ← ps + (v1[i] * v2[i])
+    END FOR
+END PROCEDURE
+    </code></pre>
+
+    <h3>Algorithm Using Procedure</h3>
+
+    <pre><code>
+ALGORITHM check_orthogonal_vectors
+VAR
+    v1, v2 : ARRAY[1..n] OF REAL
+    ps : REAL
+    k, n : INTEGER
+
+BEGIN
+    FOR k ← 1 TO number_of_pairs DO
+        CALL dot_product(v1, v2, n, ps)
+
+        IF ps = 0 THEN
+            OUTPUT "The vectors are orthogonal"
+        ELSE
+            OUTPUT "The vectors are not orthogonal"
+        ENDIF
+    END FOR
+END
+    </code></pre>
+
+    <h3>Function Version of dot_product</h3>
+
+    <pre><code>
+FUNCTION dot_product(v1, v2, n) : REAL
+VAR
+    i : INTEGER
+    sum : REAL := 0
+BEGIN
+    FOR i ← 1 TO n DO
+        sum ← sum + (v1[i] * v2[i])
+    END FOR
+
+    RETURN sum
+END FUNCTION
+    </code></pre>
+
+    <h3>Algorithm Using Function</h3>
+
+    <pre><code>
+ALGORITHM check_orthogonal_vectors_function
+VAR
+    v1, v2 : ARRAY[1..n] OF REAL
+    ps : REAL
+    k, n : INTEGER
+
+BEGIN
+    FOR k ← 1 TO number_of_pairs DO
+        ps ← dot_product(v1, v2, n)
+
+        IF ps = 0 THEN
+            OUTPUT "The vectors are orthogonal"
+        ELSE
+            OUTPUT "The vectors are not orthogonal"
+        ENDIF
+    END FOR
+END
+    </code></pre>
+
+</body>
+</html>
+
+</body>
+</html>
